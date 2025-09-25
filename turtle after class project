@@ -1,27 +1,33 @@
-import turtle 
+import turtle
 
+# Create turtle object and screen
+t = turtle.Turtle()
+s = turtle.Screen()
 
-turtle.Screen().bgcolor("Orange")
-board = turtle.Turtle()
+# Define colors
+colors = ['red', 'purple', 'blue', 'green', 'orange', 'yellow']
 
-# first triangle for star
-board.forward(100)   # draw base
-board.left(120)
-board.forward(100)
-board.left(120)
-board.forward(100)
+# Set background color
+s.bgcolor('black')
 
-board.penup()
-board.right(150)
-board.forward(50)
+# Make the turtle very fast and hide it
+t.speed('fastest')
+t.hideturtle()
 
-# second triangle for star
-board.pendown()
-board.right(90)
-board.forward(100)
-board.right(120)
-board.forward(100)
-board.right(120)
-board.forward(100)
+# Infinite drawing loop
+while True:
+    # Draw colorful expanding pattern
+    for x in range(200):
+        t.pencolor(colors[x % len(colors)])  # Cycle through colors
+        t.width(x / 100 + 1)                 # Increase pen width gradually
+        t.forward(x)                          # Move forward
+        t.left(59)                             # Turn left 59 degrees
 
-turtle.done()
+    t.right(239)  # Rotate before the next phase
+
+    # Draw black pattern to "erase" part of the drawing
+    for x in range(200, 0, -1):
+        t.pencolor('black')                    # Use black to match background
+        t.width(x / 100 + 7)                   # Thicker line for erasing
+        t.forward(x)
+        t.right(59)                            # Turn right 59 degrees
